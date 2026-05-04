@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bilaal Adult Primary & Secondary School</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;transition:background .3s,color .3s,border-color .3s}
+body{font-family:system-ui,-apple-system,sans-serif}
+.screen{display:none;width:100%;min-height:100vh}.screen.active{display:block}
+:root{
+--bg-base:#0a0f1e;--bg-card:rgba(255,255,255,0.06);--bg-sidebar:#0a0f1e;
+--bg-main:#0f172a;--bg-dash:#0f172a;--bg-topbar:#0a0f1e;
+--text-primary:#ffffff;--text-secondary:rgba(255,255,255,0.5);--text-muted:rgba(255,255,255,0.3);
+--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.12);
+--input-bg:rgba(255,255,255,0.07);--input-border:rgba(255,255,255,0.1);
+--nav-active-bg:linear-gradient(135deg,rgba(16,185,129,0.2),rgba(99,102,241,0.15));
+--nav-active-color:#10b981;--nav-active-border:rgba(16,185,129,0.2);
+--nav-hover:rgba(255,255,255,0.05);
+--stat1-bg:linear-gradient(135deg,#065f46,#047857);--stat1-border:rgba(16,185,129,0.3);
+--stat2-bg:linear-gradient(135deg,#312e81,#3730a3);--stat2-border:rgba(99,102,241,0.3);
+--stat3-bg:linear-gradient(135deg,#1e3a5f,#1d4ed8);--stat3-border:rgba(59,130,246,0.3);
+--stat4-bg:linear-gradient(135deg,#7f1d1d,#b91c1c);--stat4-border:rgba(239,68,68,0.3);
+--section-bg:rgba(255,255,255,0.03);--table-th:rgba(255,255,255,0.04);
+--table-hover:rgba(255,255,255,0.03);--table-border:rgba(255,255,255,0.04);
+--add-form-bg:rgba(255,255,255,0.03);--add-form-border:rgba(255,255,255,0.06);
+--gpa-bg:linear-gradient(135deg,#065f46,#1e1b4b);--gpa-border:rgba(16,185,129,0.25);
+--profile-bg:linear-gradient(135deg,rgba(16,185,129,0.1),rgba(99,102,241,0.1));
+--tag-bg:rgba(255,255,255,0.06);--tag-border:rgba(255,255,255,0.08);--tag-color:rgba(255,255,255,0.5);
+}
+.light-mode{
+--bg-base:#e8f5f0;--bg-card:rgba(255,255,255,0.92);--bg-sidebar:#ffffff;
+--bg-main:#f0faf6;--bg-dash:#f0faf6;--bg-topbar:#ffffff;
+--text-primary:#0a2a1c;--text-secondary:#3d6b54;--text-muted:#7aab90;
+--border:rgba(16,185,129,0.15);--border2:rgba(16,185,129,0.25);
+--input-bg:#ffffff;--input-border:rgba(16,185,129,0.25);
+--nav-active-bg:linear-gradient(135deg,rgba(16,185,129,0.15),rgba(99,102,241,0.08));
+--nav-active-color:#059669;--nav-active-border:rgba(16,185,129,0.3);
+--nav-hover:rgba(16,185,129,0.07);
+--stat1-bg:linear-gradient(135deg,#d1fae5,#a7f3d0);--stat1-border:rgba(16,185,129,0.3);
+--stat2-bg:linear-gradient(135deg,#ede9fe,#ddd6fe);--stat2-border:rgba(99,102,241,0.3);
+--stat3-bg:linear-gradient(135deg,#dbeafe,#bfdbfe);--stat3-border:rgba(59,130,246,0.3);
+--stat4-bg:linear-gradient(135deg,#fee2e2,#fecaca);--stat4-border:rgba(239,68,68,0.3);
+--section-bg:#ffffff;--table-th:#f0fdf4;--table-hover:#f0fdf4;--table-border:rgba(16,185,129,0.08);
+--add-form-bg:#f0fdf4;--add-form-border:rgba(16,185,129,0.15);
+--gpa-bg:linear-gradient(135deg,#a7f3d0,#c4b5fd);--gpa-border:rgba(16,185,129,0.3);
+--profile-bg:linear-gradient(135deg,rgba(16,185,129,0.08),rgba(99,102,241,0.06));
+--tag-bg:rgba(16,185,129,0.08);--tag-border:rgba(16,185,129,0.15);--tag-color:#3d6b54;
+}
+.theme-toggle{position:fixed;bottom:20px;right:20px;z-index:9999;cursor:pointer;width:56px;height:30px;border-radius:30px;border:2px solid rgba(16,185,129,0.5);background:rgba(16,185,129,0.15);display:flex;align-items:center;padding:3px;box-shadow:0 4px 15px rgba(16,185,129,0.25)}
+.toggle-knob{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#10b981,#059669);transition:transform .3s;box-shadow:0 2px 8px rgba(16,185,129,0.4)}
+.theme-toggle.light-t .toggle-knob{transform:translateX(24px);background:linear-gradient(135deg,#f59e0b,#f97316)}
+.tl{position:absolute;font-size:12px}.tl.moon{left:5px}.tl.sun{right:4px}
+.login-bg{min-height:100vh;background:#0a0f1e;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;overflow:hidden}
+.light-mode.login-bg{background:linear-gradient(135deg,#e8f5f0,#f0f4ff,#fef9ec)}
+.bgc{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bgc span{position:absolute;border-radius:50%}
+.c1{width:400px;height:400px;background:radial-gradient(circle,rgba(16,185,129,0.35),transparent 70%);top:-100px;left:-100px;animation:p1 6s ease-in-out infinite}
+.c2{width:350px;height:350px;background:radial-gradient(circle,rgba(99,102,241,0.4),transparent 70%);bottom:-80px;right:-80px;animation:p2 7s ease-in-out infinite}
+.c3{width:200px;height:200px;background:radial-gradient(circle,rgba(245,158,11,0.2),transparent 70%);top:50%;left:60%;animation:p3 5s ease-in-out infinite}
+.light-mode .c1{background:radial-gradient(circle,rgba(16,185,129,0.15),transparent 70%)}
+.light-mode .c2{background:radial-gradient(circle,rgba(99,102,241,0.1),transparent 70%)}
+.gl{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:40px 40px}
+.light-mode .gl{background-image:linear-gradient(rgba(0,0,0,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,0.025) 1px,transparent 1px)}
+@keyframes p1{0%,100%{transform:scale(1)}50%{transform:scale(1.15) translate(20px,20px)}}
+@keyframes p2{0%,100%{transform:scale(1)}50%{transform:scale(1.2) translate(-15px,-15px)}}
+@keyframes p3{0%,100%{transform:scale(1) translate(-50%,-50%)}50%{transform:scale(1.3) translate(-50%,-50%)}}
+.school-logo{text-align:center;margin-bottom:1.4rem;position:relative;z-index:2}
+.logo-big{width:110px;height:110px;margin:0 auto 0.9rem;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 3px #22c55e,0 0 30px rgba(34,197,94,0.5),0 0 60px rgba(34,197,94,0.2)}
+.logo-big img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.school-logo h1{color:var(--text-primary);font-size:19px;font-weight:600}
+.school-logo p{color:var(--text-secondary);font-size:11px;margin-top:3px;letter-spacing:1px;text-transform:uppercase}
+.logo-sm-wrap{width:38px;height:38px;border-radius:50%;overflow:hidden;background:#fff;border:2px solid #22c55e;box-shadow:0 2px 8px rgba(34,197,94,0.35);flex-shrink:0}
+.logo-sm-wrap img,.logo-big img,.sb-logo-wrap img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.sb-logo-wrap{width:64px;height:64px;border-radius:50%;overflow:hidden;background:#fff;border:2px solid #22c55e;box-shadow:0 3px 12px rgba(34,197,94,0.3);margin:0 auto}
+.login-tabs{display:flex;gap:0;margin-bottom:1.1rem;position:relative;z-index:2;background:rgba(255,255,255,0.12);border-radius:30px;padding:4px;border:1px solid rgba(255,255,255,0.2)}
+.light-mode .login-tabs{background:rgba(10,42,28,0.08);border:1px solid rgba(16,185,129,0.3)}
+.login-tab{padding:7px 26px;border-radius:26px;border:none;background:transparent;color:#fff;cursor:pointer;font-size:14px;font-weight:500;transition:all .25s}
+.light-mode .login-tab{color:#0a2a1c}
+.login-tab.active{background:linear-gradient(135deg,#10b981,#0d9488);color:#fff !important;box-shadow:0 4px 15px rgba(16,185,129,0.35)}
+.login-card{background:var(--bg-card);backdrop-filter:blur(20px);border:1px solid var(--border2);border-radius:20px;padding:1.6rem;width:100%;max-width:375px;position:relative;z-index:2}
+.light-mode .login-card{background:rgba(255,255,255,0.88);box-shadow:0 20px 60px rgba(16,185,129,0.12)}
+.login-card h2{font-size:18px;font-weight:500;color:var(--text-primary);margin-bottom:3px}
+.login-card>.sub{font-size:12px;color:var(--text-secondary);margin-bottom:1.1rem}
+.field{margin-bottom:.85rem}
+.field label{display:block;font-size:11px;color:var(--text-muted);margin-bottom:5px;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.field input{width:100%;padding:10px 13px;background:var(--input-bg);border:1px solid var(--input-border);border-radius:11px;font-size:14px;color:var(--text-primary)}
+.field input::placeholder{color:var(--text-muted)}
+.field input:focus{outline:none;border-color:rgba(16,185,129,0.6);box-shadow:0 0 0 3px rgba(16,185,129,0.1)}
+.login-btn{width:100%;padding:11px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:11px;font-size:14px;font-weight:500;cursor:pointer;margin-top:.3rem;transition:all .2s}
+.login-btn:hover{transform:translateY(-1px);box-shadow:0 8px 25px rgba(16,185,129,0.4)}
+.demo-hint{font-size:11px;color:var(--text-muted);text-align:center;margin-top:.7rem;background:var(--input-bg);padding:7px;border-radius:8px;border:1px solid var(--border)}
+.error-msg{color:#ef4444;font-size:12px;margin-top:5px;display:none;background:rgba(239,68,68,0.08);padding:5px 9px;border-radius:8px;border:1px solid rgba(239,68,68,0.2)}
+.forgot-link{text-align:center;margin-top:.6rem}
+.forgot-link a{color:rgba(16,185,129,0.8);font-size:12px;cursor:pointer;border-bottom:1px dashed rgba(16,185,129,0.4)}
+.fp-panel{display:none;position:absolute;inset:0;z-index:10;align-items:center;justify-content:center;flex-direction:column;padding:2rem}
+.fp-panel.show{display:flex}
+.fp-card{background:var(--bg-card);backdrop-filter:blur(24px);border:1px solid var(--border2);border-radius:20px;padding:1.8rem;width:100%;max-width:375px;position:relative;z-index:2}
+.light-mode .fp-card{background:rgba(255,255,255,0.92);box-shadow:0 20px 60px rgba(16,185,129,0.12)}
+.fp-icon{width:58px;height:58px;background:linear-gradient(135deg,rgba(16,185,129,0.18),rgba(99,102,241,0.12));border:1px solid rgba(16,185,129,0.3);border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto .9rem}
+.fp-card h2{font-size:18px;font-weight:500;color:var(--text-primary);text-align:center;margin-bottom:3px}
+.fp-card>p{font-size:12px;color:var(--text-secondary);text-align:center;margin-bottom:1.2rem}
+.fp-steps{display:flex;gap:0;margin-bottom:1.2rem;background:var(--input-bg);border-radius:9px;padding:3px;border:1px solid var(--border)}
+.fp-step{flex:1;text-align:center;padding:5px;font-size:11px;border-radius:7px;color:var(--text-muted);font-weight:500;transition:all .2s}
+.fp-step.active{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
+.fp-step.done{color:#10b981}
+.fp-form{display:none}.fp-form.show{display:block}
+.fp-success{display:none;text-align:center;padding:.8rem 0}.fp-success.show{display:block}
+.fp-success .tick{font-size:48px;margin-bottom:.8rem;animation:pop .4s ease}
+@keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.2)}100%{transform:scale(1)}}
+.fp-success h3{color:var(--text-primary);font-size:16px;margin-bottom:.4rem}
+.fp-success p{color:var(--text-secondary);font-size:12px}
+.back-link{text-align:center;margin-top:.8rem}
+.back-link a{color:rgba(16,185,129,0.8);font-size:12px;cursor:pointer;border-bottom:1px dashed rgba(16,185,129,0.4)}
+.otp-grid{display:flex;gap:9px;justify-content:center;margin-bottom:.9rem}
+.otp-grid input{width:46px;height:50px;text-align:center;font-size:20px;font-weight:600;background:var(--input-bg);border:1px solid var(--input-border);border-radius:11px;color:var(--text-primary)}
+.otp-grid input:focus{outline:none;border-color:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,0.12)}
+.hint-box{background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:9px;padding:9px 13px;font-size:12px;color:rgba(16,185,129,0.9);margin-bottom:.8rem;text-align:center}
+.light-mode .hint-box{background:#d1fae5;color:#065f46}
+.dash-wrap{min-height:100vh;background:var(--bg-dash)}
+.topbar{background:var(--bg-topbar);padding:0 1rem;height:56px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.topbar .brand{color:var(--text-primary);font-size:13px;font-weight:500;display:flex;align-items:center;gap:9px}
+.u-info{display:flex;align-items:center;gap:9px}
+.u-info span{color:var(--text-secondary);font-size:12px}
+.logout-btn{background:var(--bg-card);color:var(--text-secondary);border:1px solid var(--border2);padding:5px 13px;border-radius:18px;font-size:12px;cursor:pointer;transition:all .2s}
+.logout-btn:hover{background:rgba(239,68,68,0.1);color:#ef4444;border-color:rgba(239,68,68,0.3)}
+.dash-body{display:flex;min-height:calc(100vh - 56px)}
+.sidebar{width:190px;background:var(--bg-sidebar);border-right:1px solid var(--border);padding:.8rem 0;flex-shrink:0}
+.sb-logo{padding:.6rem .9rem .9rem;border-bottom:1px solid var(--border);margin-bottom:.4rem;text-align:center}
+.sb-logo p{font-size:9px;color:var(--text-muted);margin-top:5px;letter-spacing:.3px;line-height:1.4}
+.nav-item{padding:8px 1rem;font-size:13px;color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .2s;margin:2px 6px;border-radius:9px}
+.nav-item:hover{background:var(--nav-hover);color:var(--text-primary)}
+.nav-item.active{background:var(--nav-active-bg);color:var(--nav-active-color);border:1px solid var(--nav-active-border)}
+.nav-item .ic{font-size:13px;width:16px;text-align:center}
+.main-content{flex:1;padding:1.1rem;overflow-y:auto;background:var(--bg-main)}
+.page{display:none}.page.active{display:block}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:9px;margin-bottom:1.1rem}
+.stat-card{border-radius:13px;padding:.9rem;text-align:center}
+.stat-card.s1{background:var(--stat1-bg);border:1px solid var(--stat1-border)}
+.stat-card.s2{background:var(--stat2-bg);border:1px solid var(--stat2-border)}
+.stat-card.s3{background:var(--stat3-bg);border:1px solid var(--stat3-border)}
+.stat-card.s4{background:var(--stat4-bg);border:1px solid var(--stat4-border)}
+.stat-card .num{font-size:24px;font-weight:600;color:#fff}
+.light-mode .stat-card.s1 .num{color:#065f46}
+.light-mode .stat-card.s2 .num{color:#312e81}
+.light-mode .stat-card.s3 .num{color:#1e3a5f}
+.light-mode .stat-card.s4 .num{color:#7f1d1d}
+.stat-card .lbl{font-size:10px;color:rgba(255,255,255,0.65);margin-top:3px}
+.light-mode .stat-card .lbl{color:rgba(0,0,0,0.5)}
+.stat-card .ico{font-size:15px;margin-bottom:4px;opacity:.75}
+.section-card{background:var(--section-bg);border:1px solid var(--border);border-radius:13px;padding:1rem;margin-bottom:.8rem}
+.light-mode .section-card{background:#fff;box-shadow:0 2px 10px rgba(16,185,129,0.05)}
+.section-card h3{font-size:13px;font-weight:500;margin-bottom:.8rem;color:var(--text-primary)}
+.data-table{width:100%;border-collapse:collapse;font-size:12px}
+.data-table th{text-align:left;padding:7px 9px;background:var(--table-th);color:var(--text-muted);font-weight:600;font-size:10px;letter-spacing:.4px;text-transform:uppercase}
+.data-table td{padding:8px 9px;border-top:1px solid var(--table-border);color:var(--text-primary)}
+.data-table tr:hover td{background:var(--table-hover)}
+.badge{padding:2px 8px;border-radius:9px;font-size:10px;font-weight:500}
+.badge-pass{background:rgba(16,185,129,0.12);color:#059669;border:1px solid rgba(16,185,129,0.2)}
+.badge-fail{background:rgba(239,68,68,0.12);color:#dc2626;border:1px solid rgba(239,68,68,0.2)}
+.badge-avg{background:rgba(245,158,11,0.12);color:#d97706;border:1px solid rgba(245,158,11,0.2)}
+.light-mode .badge-pass{background:#d1fae5;color:#065f46}
+.light-mode .badge-fail{background:#fee2e2;color:#991b1b}
+.light-mode .badge-avg{background:#fef3c7;color:#92400e}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:.8rem}
+.form-field{display:flex;flex-direction:column;gap:4px}
+.form-field label{font-size:10px;color:var(--text-muted);font-weight:600;letter-spacing:.4px;text-transform:uppercase}
+.form-field input,.form-field select{padding:7px 10px;background:var(--input-bg);border:1px solid var(--input-border);border-radius:8px;font-size:12px;color:var(--text-primary)}
+.form-field input::placeholder{color:var(--text-muted)}
+.form-field input:focus,.form-field select:focus{outline:none;border-color:rgba(16,185,129,0.5);box-shadow:0 0 0 3px rgba(16,185,129,0.08)}
+.form-field select option{background:#1e293b;color:#fff}
+.light-mode .form-field select option{background:#fff;color:#0a2a1c}
+.action-btn{padding:8px 16px;border-radius:8px;border:none;cursor:pointer;font-size:12px;font-weight:500;transition:all .2s}
+.btn-primary{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 15px rgba(16,185,129,0.3)}
+.btn-sm{padding:3px 9px;font-size:10px;border-radius:6px;border:1px solid rgba(239,68,68,0.25);background:rgba(239,68,68,0.07);cursor:pointer;color:#ef4444}
+.btn-add{background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;padding:6px 12px;border-radius:8px;font-size:11px;cursor:pointer;float:right;font-weight:500}
+.add-form-wrap{background:var(--add-form-bg);padding:.8rem;border-radius:10px;margin-bottom:.8rem;border:1px solid var(--add-form-border)}
+.stu-body{padding:1.1rem;background:var(--bg-main);min-height:calc(100vh - 56px)}
+.stu-profile{background:var(--profile-bg);border:1px solid var(--border2);border-radius:14px;padding:1.1rem;margin-bottom:.9rem;display:flex;align-items:center;gap:.9rem}
+.stu-avatar{width:56px;height:56px;background:linear-gradient(135deg,#10b981,#6366f1);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;color:#fff;flex-shrink:0;box-shadow:0 5px 15px rgba(16,185,129,0.28)}
+.stu-info h2{font-size:16px;font-weight:500;color:var(--text-primary)}
+.stu-info p{font-size:12px;color:var(--text-secondary);margin-top:1px}
+.stu-meta{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.stu-meta span{font-size:10px;background:var(--tag-bg);padding:3px 9px;border-radius:16px;color:var(--tag-color);border:1px solid var(--tag-border)}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:9px;margin-bottom:.9rem}
+.result-card{background:var(--section-bg);border:1px solid var(--border);border-radius:12px;padding:.85rem;text-align:center;position:relative;overflow:hidden;transition:transform .2s}
+.light-mode .result-card{background:#fff}
+.result-card:hover{transform:translateY(-2px)}
+.result-card .subject{font-size:10px;color:var(--text-muted);margin-bottom:6px;letter-spacing:.3px;text-transform:uppercase}
+.result-card .score{font-size:26px;font-weight:600}
+.result-card .grade{font-size:10px;margin-top:4px}
+.result-card .bar{position:absolute;bottom:0;left:0;height:3px}
+.score-pass{color:#059669}.score-fail{color:#dc2626}.score-avg{color:#d97706}
+.bar-pass{background:linear-gradient(90deg,#10b981,#34d399)}
+.bar-fail{background:linear-gradient(90deg,#ef4444,#f87171)}
+.bar-avg{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+.gpa-card{background:var(--gpa-bg);border:1px solid var(--gpa-border);border-radius:14px;padding:1.1rem;display:flex;align-items:center;justify-content:space-between}
+.gpa-card .gpa-num{font-size:36px;font-weight:600;color:var(--text-primary)}
+.gpa-card .gpa-lbl{font-size:10px;color:var(--text-secondary);margin-top:2px;letter-spacing:.4px;text-transform:uppercase}
+.status-badge{padding:6px 15px;border-radius:24px;font-size:12px;font-weight:500}
+.status-pass{background:rgba(16,185,129,0.2);color:#059669;border:1px solid rgba(16,185,129,0.3)}
+.status-fail{background:rgba(239,68,68,0.15);color:#dc2626;border:1px solid rgba(239,68,68,0.25)}
+.light-mode .status-pass{background:#d1fae5;color:#065f46}
+.light-mode .status-fail{background:#fee2e2;color:#991b1b}
+.success-toast{position:fixed;top:18px;right:18px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;padding:10px 18px;border-radius:11px;font-size:13px;display:none;z-index:9998;box-shadow:0 8px 25px rgba(16,185,129,0.4)}
+</style>
+</head>
+<body>
+
+<div class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+  <span class="tl moon">🌙</span><div class="toggle-knob"></div><span class="tl sun">☀️</span>
+</div>
+
+<!-- LOGIN -->
+<div id="screen-login" class="screen active">
+<div class="login-bg" id="login-bg">
+  <div class="bgc"><span class="c1"></span><span class="c2"></span><span class="c3"></span><div class="gl"></div></div>
+  <div class="fp-panel" id="fp-panel">
+    <div class="fp-card" id="fp-card">
+      <div class="fp-icon">🔑</div>
+      <h2>Password Dib u Sii</h2>
+      <p>Gali ID-gaaga si aan kuu xaqiijino cidaada</p>
+      <div class="fp-steps">
+        <div class="fp-step active" id="fstep1">1. ID</div>
+        <div class="fp-step" id="fstep2">2. Code</div>
+        <div class="fp-step" id="fstep3">3. Password</div>
+      </div>
+      <div class="fp-form show" id="fp1">
+        <div class="field"><label>ID Ardayga ama Admin</label><input type="text" id="fp-uid" placeholder="STU001 ama Bilaalschool"></div>
+        <button class="login-btn" onclick="fpStep1()">Xiga →</button>
+      </div>
+      <div class="fp-form" id="fp2">
+        <div class="hint-box">Code-ka xaqiijinta: <strong id="fp-code-show"></strong></div>
+        <p style="font-size:11px;color:var(--text-secondary);text-align:center;margin-bottom:.7rem">Gali 4-digit code-ka</p>
+        <div class="otp-grid">
+          <input type="text" maxlength="1" id="o1" oninput="otpNext(this,'o2')">
+          <input type="text" maxlength="1" id="o2" oninput="otpNext(this,'o3')">
+          <input type="text" maxlength="1" id="o3" oninput="otpNext(this,'o4')">
+          <input type="text" maxlength="1" id="o4" oninput="otpNext(this,null)">
+        </div>
+        <button class="login-btn" onclick="fpStep2()">Xaqiiji →</button>
+      </div>
+      <div class="fp-form" id="fp3">
+        <div class="field"><label>Password Cusub</label><input type="password" id="fp-np1" placeholder="Password cusub"></div>
+        <div class="field"><label>Ku Celi</label><input type="password" id="fp-np2" placeholder="Mar labaad geli"></div>
+        <button class="login-btn" onclick="fpStep3()">Kaydso →</button>
+      </div>
+      <div class="fp-success" id="fp-done">
+        <div class="tick">✅</div>
+        <h3>Password Waa La Beddelay!</h3>
+        <p>Hadda gal nidaamka.</p>
+        <button class="login-btn" style="margin-top:.9rem" onclick="closeFP()">Ku Noqo Login →</button>
+      </div>
+      <div class="back-link" id="fp-back"><a onclick="closeFP()">← Ku Noqo Login</a></div>
+    </div>
+  </div>
+  <div class="school-logo" id="login-logo">
+    <div class="logo-big"><img id="logo-main" alt="Bilal School"></div>
+    <h1>Bilal Adult Galkacyo School</h1>
+    <p>Bilaal Adult Primary &amp; Secondary School</p>
+  </div>
+  <div class="login-tabs" id="login-tabs">
+    <button class="login-tab active" onclick="switchTab('admin')">Admin</button>
+    <button class="login-tab" onclick="switchTab('student')">Arday</button>
+  </div>
+  <div class="login-card" id="login-card-el">
+    <h2 id="login-title">Admin Login</h2>
+    <p class="sub">Gali xogta si aad u gasho nidaamka</p>
+    <div class="field"><label id="user-label">Username</label><input type="text" id="username" placeholder="Bilaalschool"></div>
+    <div class="field"><label>Password</label><input type="password" id="password" placeholder="••••••••"></div>
+    <div id="error-msg" class="error-msg">Magaca ama password khalad ah.</div>
+    <button class="login-btn" onclick="doLogin()">Gal →</button>
+    <div class="forgot-link"><a onclick="openFP()">Password-ka ma ilowday?</a></div>
+    <div class="demo-hint" id="demo-hint">Login: Bilaalschool / Bilaal6764817</div>
+  </div>
+</div>
+</div>
+
+<!-- ADMIN -->
+<div id="screen-admin" class="screen">
+<div class="dash-wrap" id="admin-dash">
+  <div class="topbar">
+    <div class="brand"><div class="logo-sm-wrap"><img id="logo-tb1" alt="logo"></div>Bilaal Adult Primary &amp; Secondary School</div>
+    <div class="u-info"><span>Maamulle</span><button class="logout-btn" onclick="logout()">Bax</button></div>
+  </div>
+  <div class="dash-body">
+    <div class="sidebar">
+      <div class="sb-logo"><div class="sb-logo-wrap"><img id="logo-sb" alt="logo"></div><p>Bilaal Adult Primary<br>&amp; Secondary School</p></div>
+      <div class="nav-item active" onclick="showPage('dashboard',this)"><span class="ic">◼</span> Dashboard</div>
+      <div class="nav-item" onclick="showPage('students',this)"><span class="ic">◉</span> Ardayda</div>
+      <div class="nav-item" onclick="showPage('grades',this)"><span class="ic">◈</span> Natiijooyinka</div>
+      <div class="nav-item" onclick="showPage('subjects',this)"><span class="ic">◇</span> Maadooyinka</div>
+    </div>
+    <div class="main-content">
+      <div id="page-dashboard" class="page active">
+        <div class="stats-grid">
+          <div class="stat-card s1"><div class="ico">◉</div><div class="num" id="total-students">5</div><div class="lbl">Wadarta Ardayda</div></div>
+          <div class="stat-card s2"><div class="ico">◈</div><div class="num">6</div><div class="lbl">Maadooyinka</div></div>
+          <div class="stat-card s3"><div class="ico">◼</div><div class="num" id="pass-count">0</div><div class="lbl">Guul</div></div>
+          <div class="stat-card s4"><div class="ico">◇</div><div class="num" id="fail-count">0</div><div class="lbl">Dhicis</div></div>
+        </div>
+        <div class="section-card"><h3>Ardayda Dhawaan</h3><table class="data-table"><thead><tr><th>ID</th><th>Magaca</th><th>Fasalka</th><th>Xaaladda</th></tr></thead><tbody id="recent-students"></tbody></table></div>
+      </div>
+      <div id="page-students" class="page">
+        <div class="section-card">
+          <h3>Ardayda <button class="btn-add" onclick="toggleAdd()">+ Kudar</button></h3>
+          <div id="add-form" style="display:none" class="add-form-wrap">
+            <div class="form-row"><div class="form-field"><label>Magaca Koowaad</label><input id="nfn" placeholder="Magaca"></div><div class="form-field"><label>Magaca Labaad</label><input id="nln" placeholder="Abtiga"></div></div>
+            <div class="form-row"><div class="form-field"><label>ID</label><input id="nid" placeholder="STU006"></div><div class="form-field"><label>Fasalka</label><select id="ncl"><option>Fasalka 1</option><option>Fasalka 2</option><option>Fasalka 3</option></select></div></div>
+            <div class="form-row"><div class="form-field"><label>Password</label><input id="npw" placeholder="student123"></div></div>
+            <button class="action-btn btn-primary" onclick="addStudent()">Kaydso</button>
+          </div>
+          <table class="data-table"><thead><tr><th>ID</th><th>Magaca</th><th>Fasalka</th><th>Ficil</th></tr></thead><tbody id="students-table"></tbody></table>
+        </div>
+      </div>
+      <div id="page-grades" class="page">
+        <div class="section-card">
+          <h3>Geli Natiijada</h3>
+          <div class="form-row"><div class="form-field"><label>Arday</label><select id="gs"></select></div><div class="form-field"><label>Maadada</label><select id="gsubj"><option>Xisaab</option><option>Ingiriisi</option><option>Soomaali</option><option>Sayniska</option><option>Taariikh</option><option>Diinta</option></select></div></div>
+          <div class="form-row"><div class="form-field"><label>Dhibcaha (0-100)</label><input type="number" id="gsc" min="0" max="100" placeholder="75"></div><div class="form-field"><label>Imtixaanka</label><select id="gex"><option>Imtixaanka 1</option><option>Imtixaanka 2</option><option>Dhamaadhka</option></select></div></div>
+          <button class="action-btn btn-primary" onclick="addGrade()">Kaydso Natiijada</button>
+        </div>
+        <div class="section-card"><h3>Natiijooyinka</h3><table class="data-table"><thead><tr><th>Arday</th><th>Maadada</th><th>Imtixaanka</th><th>Dhibco</th><th>Heer</th></tr></thead><tbody id="grades-table"></tbody></table></div>
+      </div>
+      <div id="page-subjects" class="page">
+        <div class="section-card"><h3>Maadooyinka</h3><table class="data-table"><thead><tr><th>Maadada</th><th>Koodka</th><th>Fasalka</th></tr></thead><tbody>
+          <tr><td>Xisaab</td><td>MAT101</td><td>Dhammaan</td></tr>
+          <tr><td>Ingiriisi</td><td>ENG101</td><td>Dhammaan</td></tr>
+          <tr><td>Soomaali</td><td>SOM101</td><td>Dhammaan</td></tr>
+          <tr><td>Sayniska</td><td>SCI101</td><td>Dhammaan</td></tr>
+          <tr><td>Taariikh</td><td>HIS101</td><td>Dhammaan</td></tr>
+          <tr><td>Diinta</td><td>ISL101</td><td>Dhammaan</td></tr>
+        </tbody></table></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- STUDENT -->
+<div id="screen-student" class="screen">
+<div class="dash-wrap" id="stu-dash">
+  <div class="topbar">
+    <div class="brand"><div class="logo-sm-wrap"><img id="logo-tb2" alt="logo"></div>Bilaal Adult Primary &amp; Secondary School</div>
+    <div class="u-info" style="display:flex;align-items:center;gap:9px"><span id="stu-topname"></span><button class="logout-btn" onclick="logout()">Bax</button></div>
+  </div>
+  <div class="stu-body">
+    <div class="stu-profile">
+      <div class="stu-avatar" id="stu-avatar">A</div>
+      <div class="stu-info"><h2 id="stu-fullname">Ardayga</h2><p id="stu-id-show">ID: STU001</p><div class="stu-meta"><span id="stu-class-show">Fasalka 1</span><span>2025–2026</span><span>Bilaal Adult School</span></div></div>
+    </div>
+    <div id="stu-results-section">
+      <div class="section-card" style="border-radius:14px"><h3>Natiijooyinkayga Imtixaanka</h3><div class="results-grid" id="results-grid"></div></div>
+      <div class="gpa-card"><div><div class="gpa-num" id="stu-gpa">0.0</div><div class="gpa-lbl">Celceliska Dhibcaha</div></div><div class="status-badge" id="stu-status">Xaaladda</div></div>
+    </div>
+    <div id="stu-no-results" style="display:none;text-align:center;padding:3rem;color:var(--text-muted)"><div style="font-size:34px;margin-bottom:.8rem">◈</div><p>Wali natiijo lama gelin.</p></div>
+  </div>
+</div>
+</div>
+
+<div class="success-toast" id="toast"></div>
+
+<script>
+// LOGO - draw using canvas
+function drawLogo(){
+  const c=document.createElement('canvas');c.width=200;c.height=200;
+  const x=c.getContext('2d');
+  x.beginPath();x.arc(100,100,99,0,Math.PI*2);x.fillStyle='#22c55e';x.fill();
+  x.beginPath();x.arc(100,100,91,0,Math.PI*2);x.fillStyle='#1a2f7a';x.fill();
+  x.beginPath();x.arc(100,100,83,0,Math.PI*2);x.fillStyle='white';x.fill();
+  x.beginPath();x.arc(100,100,76,0,Math.PI*2);x.fillStyle='#1a2f7a';x.fill();
+  x.beginPath();x.arc(100,100,56,0,Math.PI*2);x.fillStyle='white';x.fill();
+  x.beginPath();x.arc(100,100,52,0,Math.PI*2);x.fillStyle='#1a2f7a';x.fill();
+  x.fillStyle='white';
+  x.beginPath();x.moveTo(100,30);x.lineTo(68,46);x.lineTo(100,58);x.lineTo(132,46);x.closePath();x.fill();
+  x.fillRect(68,44,64,7);
+  x.beginPath();x.moveTo(132,46);x.lineTo(132,64);x.strokeStyle='white';x.lineWidth=3;x.stroke();
+  x.beginPath();x.arc(132,67,4,0,Math.PI*2);x.fillStyle='white';x.fill();
+  x.beginPath();x.arc(100,78,12,0,Math.PI*2);x.fillStyle='white';x.fill();
+  x.beginPath();x.moveTo(80,128);x.quadraticCurveTo(86,104,100,102);x.quadraticCurveTo(114,104,120,128);x.closePath();x.fillStyle='white';x.fill();
+  x.fillStyle='#162568';
+  x.beginPath();x.roundRect(84,118,22,20,3);x.fill();
+  x.beginPath();x.roundRect(106,118,22,20,3);x.fill();
+  x.beginPath();x.moveTo(106,118);x.lineTo(106,138);x.strokeStyle='white';x.lineWidth=2;x.stroke();
+  x.fillStyle='white';x.font='bold 6px Arial';x.textAlign='center';
+  x.fillText('وقل',95,127);x.fillText('زدني',95,134);x.fillText('رب',117,127);x.fillText('علما',117,134);
+  x.fillStyle='white';
+  [[75,100,-0.5],[68,109,-0.75],[64,119,-1],[63,130,-1.2],[65,140,-1.4],[125,100,0.5],[132,109,0.75],[136,119,1],[137,130,1.2],[135,140,1.4]].forEach(([lx,ly,a])=>{
+    x.save();x.translate(lx,ly);x.rotate(a);x.beginPath();x.ellipse(0,0,8,3.5,0,0,Math.PI*2);x.fill();x.restore();
+  });
+  x.font='bold 14px Arial';x.fillText('★',22,118);x.fillText('★',178,118);
+  // Curved top Arabic text
+  x.save();x.font='bold 8px Arial';x.fillStyle='white';x.translate(100,100);
+  'مؤسسة بلال الإساسية والثانوية لتعليم الكبار'.split('').forEach((ch,i,a)=>{
+    const angle=-Math.PI*0.85+i*(Math.PI*0.85/a.length);
+    x.save();x.rotate(angle);x.translate(0,-80);x.rotate(-angle+Math.PI);x.fillText(ch,0,0);x.restore();
+  });
+  x.restore();
+  // Curved bottom English text
+  x.save();x.font='bold 7px Arial';x.fillStyle='white';x.translate(100,100);
+  'BILAAL ADULT PRIMARY & SECONDARY SCHOOL'.split('').forEach((ch,i,a)=>{
+    const angle=0.15+i*((Math.PI-0.3)/a.length);
+    x.save();x.rotate(angle);x.translate(0,87);x.rotate(-angle);x.fillText(ch,0,0);x.restore();
+  });
+  x.restore();
+  return c.toDataURL('image/png');
+}
+const LOGO=drawLogo();
+function applyLogo(){['logo-main','logo-tb1','logo-tb2','logo-sb'].forEach(id=>{const el=document.getElementById(id);if(el)el.src=LOGO;});}
+window.addEventListener('load',applyLogo);
+
+let isDark=true,currentTab='admin',fpUser=null,fpOTP=null,adminPass='Bilaal6764817';
+let students=[
+  {id:'STU001',fname:'Cabdullahi',lname:'Maxamed',cls:'Fasalka 1',pass:'student123'},
+  {id:'STU002',fname:'Xaawo',lname:'Cali',cls:'Fasalka 2',pass:'student123'},
+  {id:'STU003',fname:'Mahad',lname:'Xuseen',cls:'Fasalka 1',pass:'student123'},
+  {id:'STU004',fname:'Fadumo',lname:'Aaden',cls:'Fasalka 3',pass:'student123'},
+  {id:'STU005',fname:'Cabdi',lname:'Warsame',cls:'Fasalka 2',pass:'student123'},
+];
+let grades=[];
+
+function toggleTheme(){
+  isDark=!isDark;
+  document.getElementById('themeToggle').classList.toggle('light-t',!isDark);
+  document.querySelectorAll('.login-bg,.dash-wrap,.fp-card').forEach(e=>e.classList.toggle('light-mode',!isDark));
+}
+function switchTab(t){
+  currentTab=t;
+  document.querySelectorAll('.login-tab').forEach((b,i)=>b.classList.toggle('active',i===(t==='admin'?0:1)));
+  document.getElementById('login-title').textContent=t==='admin'?'Admin Login':'Arday Login';
+  document.getElementById('user-label').textContent=t==='admin'?'Username':'ID Ardayga';
+  document.getElementById('demo-hint').textContent=t==='admin'?'Login: Bilaalschool / Bilaal6764817':'Demo: STU001 / student123';
+  document.getElementById('username').placeholder=t==='admin'?'Bilaalschool':'STU001';
+  document.getElementById('error-msg').style.display='none';
+}
+function doLogin(){
+  const u=document.getElementById('username').value.trim(),p=document.getElementById('password').value.trim();
+  document.getElementById('error-msg').style.display='none';
+  if(currentTab==='admin'){if(u==='Bilaalschool'&&p===adminPass)showAdmin();else document.getElementById('error-msg').style.display='block';}
+  else{const s=students.find(s=>s.id===u&&s.pass===p);if(s)showStudent(s);else document.getElementById('error-msg').style.display='block';}
+}
+function openFP(){document.getElementById('fp-panel').classList.add('show');['login-logo','login-tabs','login-card-el'].forEach(id=>{const e=document.getElementById(id);e.style.opacity='0';e.style.pointerEvents='none';});if(!isDark)document.getElementById('fp-card').classList.add('light-mode');resetFP();}
+function closeFP(){document.getElementById('fp-panel').classList.remove('show');['login-logo','login-tabs','login-card-el'].forEach(id=>{const e=document.getElementById(id);e.style.opacity='1';e.style.pointerEvents='';});}
+function resetFP(){fpUser=null;fpOTP=null;['fp1','fp2','fp3'].forEach(id=>document.getElementById(id).classList.remove('show'));document.getElementById('fp-done').classList.remove('show');document.getElementById('fp1').classList.add('show');document.getElementById('fp-uid').value='';['o1','o2','o3','o4'].forEach(id=>document.getElementById(id).value='');setFPS(1);document.getElementById('fp-back').style.display='block';}
+function setFPS(n){[1,2,3].forEach(i=>{const e=document.getElementById('fstep'+i);e.classList.remove('active','done');if(i<n)e.classList.add('done');if(i===n)e.classList.add('active');});}
+function fpStep1(){const uid=document.getElementById('fp-uid').value.trim();if(!uid){showToast('Fadlan gali ID-gaaga');return;}if(uid!=='Bilaalschool'&&!students.find(s=>s.id===uid)){showToast('ID lagama helin');return;}fpUser=uid;fpOTP=Math.floor(1000+Math.random()*9000).toString();document.getElementById('fp-code-show').textContent=fpOTP;document.getElementById('fp1').classList.remove('show');document.getElementById('fp2').classList.add('show');setFPS(2);document.getElementById('o1').focus();}
+function otpNext(el,nxt){if(el.value&&nxt)document.getElementById(nxt).focus();}
+function fpStep2(){const e=['o1','o2','o3','o4'].map(id=>document.getElementById(id).value).join('');if(e.length<4){showToast('Gali 4-digit code-ka');return;}if(e!==fpOTP){showToast('Code-ka waa khalad');return;}document.getElementById('fp2').classList.remove('show');document.getElementById('fp3').classList.add('show');setFPS(3);}
+function fpStep3(){const p1=document.getElementById('fp-np1').value.trim(),p2=document.getElementById('fp-np2').value.trim();if(!p1||p1.length<4){showToast('Password ugu yaraan 4 xaraf');return;}if(p1!==p2){showToast('Labada password iskuma mid');return;}if(fpUser==='Bilaalschool')adminPass=p1;else{const s=students.find(s=>s.id===fpUser);if(s)s.pass=p1;}document.getElementById('fp3').classList.remove('show');document.getElementById('fp-done').classList.add('show');document.getElementById('fp-back').style.display='none';}
+function showAdmin(){setScreen('admin');renderStudentsTable();renderRecent();renderGradesTable();populateGS();updateStats();setTimeout(applyLogo,50);}
+function showStudent(s){setScreen('student');document.getElementById('stu-avatar').textContent=s.fname[0];document.getElementById('stu-fullname').textContent=s.fname+' '+s.lname;document.getElementById('stu-id-show').textContent='ID: '+s.id;document.getElementById('stu-class-show').textContent=s.cls;document.getElementById('stu-topname').textContent=s.fname;renderResults(s.id);setTimeout(applyLogo,50);}
+function setScreen(n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('screen-'+n).classList.add('active');}
+function logout(){setScreen('login');document.getElementById('username').value='';document.getElementById('password').value='';}
+function showPage(p,el){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));el.classList.add('active');if(p==='grades')populateGS();}
+function gl(s){if(s>=85)return{lbl:'A',cls:'pass'};if(s>=70)return{lbl:'B',cls:'pass'};if(s>=50)return{lbl:'C',cls:'avg'};return{lbl:'F',cls:'fail'};}
+function renderResults(sid){const mg=grades.filter(g=>g.sid===sid);if(!mg.length){document.getElementById('stu-results-section').style.display='none';document.getElementById('stu-no-results').style.display='block';return;}document.getElementById('stu-results-section').style.display='block';document.getElementById('stu-no-results').style.display='none';document.getElementById('results-grid').innerHTML=mg.map(g=>{const g2=gl(g.score);return`<div class="result-card"><div class="subject">${g.subject}</div><div class="score score-${g2.cls}">${g.score}</div><div class="grade"><span class="badge badge-${g2.cls}">${g2.lbl} — ${g.score>=50?'Pass':'Fail'}</span></div><div class="bar bar-${g2.cls}" style="width:${g.score}%"></div></div>`;}).join('');const avg=mg.reduce((a,b)=>a+b.score,0)/mg.length;document.getElementById('stu-gpa').textContent=avg.toFixed(1);const st=document.getElementById('stu-status');st.textContent=avg>=50?'Wuu Guulaystay ✓':'Wuu Dhacay ✗';st.className='status-badge '+(avg>=50?'status-pass':'status-fail');}
+function renderStudentsTable(){document.getElementById('students-table').innerHTML=students.map(s=>`<tr><td>${s.id}</td><td>${s.fname} ${s.lname}</td><td>${s.cls}</td><td><button class="btn-sm" onclick="delStu('${s.id}')">Tirtir</button></td></tr>`).join('');}
+function renderRecent(){document.getElementById('recent-students').innerHTML=students.slice(0,5).map(s=>{const sg=grades.filter(g=>g.sid===s.id);const avg=sg.length?sg.reduce((a,b)=>a+b.score,0)/sg.length:null;const badge=sg.length?(avg>=50?'<span class="badge badge-pass">Guul</span>':'<span class="badge badge-fail">Dhicis</span>'):'<span class="badge badge-avg">Pending</span>';return`<tr><td>${s.id}</td><td>${s.fname} ${s.lname}</td><td>${s.cls}</td><td>${badge}</td></tr>`;}).join('');}
+function renderGradesTable(){document.getElementById('grades-table').innerHTML=grades.map(g=>{const s=students.find(x=>x.id===g.sid);const g2=gl(g.score);return`<tr><td>${s?s.fname+' '+s.lname:g.sid}</td><td>${g.subject}</td><td>${g.exam}</td><td><strong style="color:var(--text-primary)">${g.score}</strong></td><td><span class="badge badge-${g2.cls}">${g2.lbl}</span></td></tr>`;}).join('');}
+function populateGS(){document.getElementById('gs').innerHTML=students.map(s=>`<option value="${s.id}">${s.fname} ${s.lname}</option>`).join('');}
+function updateStats(){document.getElementById('total-students').textContent=students.length;let pass=0,fail=0;students.forEach(s=>{const sg=grades.filter(g=>g.sid===s.id);if(!sg.length)return;const avg=sg.reduce((a,b)=>a+b.score,0)/sg.length;avg>=50?pass++:fail++;});document.getElementById('pass-count').textContent=pass;document.getElementById('fail-count').textContent=fail;}
+function toggleAdd(){const f=document.getElementById('add-form');f.style.display=f.style.display==='none'?'block':'none';}
+function addStudent(){const fn=document.getElementById('nfn').value.trim(),ln=document.getElementById('nln').value.trim(),sid=document.getElementById('nid').value.trim(),cls=document.getElementById('ncl').value,pw=document.getElementById('npw').value.trim()||'student123';if(!fn||!ln||!sid){showToast('Fadlan buuxi dhammaan xogta');return;}if(students.find(s=>s.id===sid)){showToast('ID hore ayaa jira');return;}students.push({id:sid,fname:fn,lname:ln,cls:cls,pass:pw});renderStudentsTable();renderRecent();updateStats();toggleAdd();['nfn','nln','nid','npw'].forEach(id=>document.getElementById(id).value='');showToast('Arday cusub waa la kudaray!');}
+function delStu(sid){students=students.filter(s=>s.id!==sid);grades=grades.filter(g=>g.sid!==sid);renderStudentsTable();renderRecent();updateStats();showToast('Arday waa la tirtiray');}
+function addGrade(){const sid=document.getElementById('gs').value,subj=document.getElementById('gsubj').value,score=parseInt(document.getElementById('gsc').value),exam=document.getElementById('gex').value;if(!score||score<0||score>100){showToast('Gali dhibco saxsan (0-100)');return;}const i=grades.findIndex(g=>g.sid===sid&&g.subject===subj&&g.exam===exam);if(i>=0)grades[i].score=score;else grades.push({sid,subject:subj,exam,score});renderGradesTable();updateStats();renderRecent();document.getElementById('gsc').value='';showToast('Natiijada waa la kaydiyay!');}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2500);}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.getElementById('screen-login').classList.contains('active'))doLogin();});
+</script>
+</body>
+</html>
